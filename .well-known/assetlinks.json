@@ -1,0 +1,10 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "it.studiosmus.moviefinder",
+    "sha256_cert_fingerprints": [
+      "BC:A2:01:84:8F:79:6E:D8:AC:22:4E:C9:55:7E:52:F1:69:02:FD:67:D0:44:96:52:83:1E:18:F7:9C:D5:2D:83"
+    ]
+  }
+}]

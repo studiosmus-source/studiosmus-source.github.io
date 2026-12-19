@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Movie Finder · un consiglio per te</title>
+<meta name="description" content="Un amico ti consiglia un film con Movie Finder di Studio Osmus. Tocca per aprire la scheda.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Movie Finder · Studio Osmus">
+<meta property="og:title" content="🍿 Un consiglio da Movie Finder">
+<meta property="og:description" content="Tocca per aprire la scheda del film in Movie Finder.">
+<meta property="og:image" content="https://studiosmus-source.github.io/film/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060C18">
+<style>
+  :root{--gold:#E8B54A;--ink:#1a1206;--bg:#060C18}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:radial-gradient(120% 80% at 50% 0%,#2a1408 0%,#0B090F 55%,var(--bg) 100%);color:#F6F0E6;font:16px/1.45 system-ui,-apple-system,Roboto,sans-serif}
+  main{max-width:440px;margin:0 auto;padding:28px 22px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:100dvh;justify-content:center}
+  .logo{width:190px;height:auto}
+  .poster{width:min(62vw,260px);aspect-ratio:2/3;border-radius:16px;object-fit:cover;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(232,181,74,.35);background:#111}
+  h1{margin:4px 0 0;font:700 1.55rem/1.2 Georgia,"Times New Roman",serif;text-align:center}
+  .y{opacity:.7;margin:0}
+  p.l{margin:0;text-align:center;opacity:.85}
+  a.btn{display:block;width:100%;text-align:center;padding:15px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1.05rem}
+  .primary{background:linear-gradient(100deg,#F7D98B,#E8B54A 45%,#B8862B);color:var(--ink);box-shadow:0 8px 26px rgba(232,181,74,.35)}
+  .ghost{border:1px solid rgba(232,181,74,.5);color:var(--gold)}
+  small{opacity:.55;font-size:.75rem;text-align:center}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="Movie Finder">
+  <img class="poster" id="poster" alt="" hidden>
+  <h1 id="title">Un consiglio per te</h1>
+  <p class="y" id="year"></p>
+  <p class="l" id="lead">Un amico ti consiglia questo titolo con Movie Finder.</p>
+  <a class="btn primary" id="open" href="#">🍿 Apri in Movie Finder</a>
+  <a class="btn ghost" id="get" href="#">Scarica Movie Finder</a>
+  <small>Movie Finder è un'app di Studio Osmus. Dati e immagini dei film: TMDB. Questa pagina non usa cookie e non raccoglie dati.</small>
+</main>
+<script>
+(function () {
+  var PKG = "it.studiosmus.moviefinder";
+  var PLAY = "https://play.google.com/store/apps/details?id=" + PKG;
+  var q = new URLSearchParams(location.search);
+  var k = q.get("k") || "";
+  if (!/^(movie|tv)-\d{1,9}$/.test(k)) k = "";
+  var t = (q.get("t") || "").slice(0, 120), y = (q.get("y") || "").replace(/\D/g, "").slice(0, 4);
+  var p = (q.get("p") || "").replace(/[^\w.\-]/g, "");
+  if (t) { document.getElementById("title").textContent = t; document.title = t + " · Movie Finder"; }
+  if (y) document.getElementById("year").textContent = (k.indexOf("tv-") === 0 ? "Serie TV · " : "") + y;
+  if (p) { var im = document.getElementById("poster"); im.src = "https://image.tmdb.org/t/p/w500/" + p; im.alt = "Locandina di " + t; im.hidden = false; }
+  var android = /android/i.test(navigator.userAgent);
+  var open = document.getElementById("open"), get = document.getElementById("get");
+  get.href = PLAY;
+  if (android) {
+    // se l'app c'è si apre sulla scheda, altrimenti Android porta al Play Store
+    open.href = "intent://film?k=" + encodeURIComponent(k) + "#Intent;scheme=moviefinder;package=" + PKG + ";S.browser_fallback_url=" + encodeURIComponent(PLAY) + ";end";
+  } else {
+    open.href = PLAY;
+    document.getElementById("lead").textContent = "Movie Finder è un'app per Android: aprila da un telefono Android per vedere la scheda.";
+  }
+})();
+</script>
+</body>
+</html>
