@@ -46,7 +46,8 @@
   var PKG = "it.studiosmus.moviefinder";
   var PLAY = "https://play.google.com/store/apps/details?id=" + PKG;
   var q = new URLSearchParams(location.search);
-  var k = (q.get("k") || "").replace(":", "-");
+  // accetta "movie-123", "tv-123" e i vecchi "m-123" / "m:123"
+  var k = (q.get("k") || "").replace(":", "-").replace(/^m-/, "movie-");
   if (!/^(movie|tv)-\d{1,9}$/.test(k)) k = "";
   var t = (q.get("t") || "").slice(0, 120), y = (q.get("y") || "").replace(/\D/g, "").slice(0, 4);
   var p = (q.get("p") || "").replace(/[^\w.\-]/g, "");
